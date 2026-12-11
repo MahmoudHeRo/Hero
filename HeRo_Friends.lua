@@ -846,7 +846,7 @@ gg.alert('🙋رايح فين خد معاك خمسه جنيه وأرسل الص�
 os.exit()
 end
 
-gg.alert("⚠️تم اصلاح القطار للجميع يمكن التجربه الان⚠️")
+gg.alert("⚠️تم اصلاح ارسال الكروت ⚠️")
 
 
 lastMenu = nil
@@ -4801,7 +4801,7 @@ function F7()
 
     if n1 == 0 then
         gg.clearResults()
-        gg.searchNumber("1684828007;0;0:9", gg.TYPE_DWORD)
+        gg.searchNumber("315733019;1684828007:21", gg.TYPE_DWORD)
         gg.refineNumber("1684828007", gg.TYPE_DWORD)
         n1 = gg.getResultCount()
     end
