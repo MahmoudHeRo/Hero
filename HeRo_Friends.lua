@@ -4780,8 +4780,71 @@ end
 end
 end
 
+
+
+
 --ارسال الكروت الجديد
 function F7()
+    gg.toast("❤️لا تنسي الصلاة علي النبي❤️")
+    gg.clearResults()
+    gg.setVisible(false)
+
+    -- البحث عن الكارت الذهبي
+    gg.searchNumber("315733019;1684828007:21", gg.TYPE_DWORD)
+    gg.refineNumber("1684828007", gg.TYPE_DWORD)
+
+    local n1 = gg.getResultCount()
+
+    if n1 == 0 then
+        gg.alert("❌ كود تغيير الكارت الذهبي لا يعمل\n📸 تحدث مع مطور الاسكربت وأرسل صورة")
+        gg.clearResults()
+    else
+        local r1 = gg.getResults(n1)
+        for i = 1, n1 do
+            r1[i].value = 0
+        end
+        gg.setValues(r1)
+        gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
+        gg.clearResults()
+    end
+
+    -- إرسال الكروت
+    gg.toast("❤️لا تنسي الصلاة علي النبي❤️")
+    gg.searchNumber("86400;50;1;1;1::17", gg.TYPE_DWORD)
+    gg.refineNumber("86400", gg.TYPE_DWORD)
+
+    local n2 = gg.getResultCount()
+    if n2 == 0 then
+        gg.toast("❌ كود ارسال الكروت لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸")
+        gg.clearResults()
+        return
+    end
+
+    local r2 = gg.getResults(n2)
+    local offsets = {40, 48, 52}
+    local edits = {}
+
+    for i = 1, n2 do
+        local base = r2[i].address
+        for _, off in ipairs(offsets) do
+            table.insert(edits, {
+                address = base + off,
+                flags = gg.TYPE_DWORD,
+                value = 0,
+                freeze = true
+            })
+        end
+    end
+
+    gg.setValues(edits)
+    gg.addListItems(edits)
+
+    gg.alert("اذهب الان وأرسل جميع الكروت لكن من فضلك لا ترسل كروت كثيره حتي لا يتم حظرك")
+    gg.clearResults()
+end
+
+--قديم
+function FFff7()
     gg.toast("❤️لا تنسي الصلاة علي النبي❤️")
     gg.clearResults()
     gg.setVisible(false)
