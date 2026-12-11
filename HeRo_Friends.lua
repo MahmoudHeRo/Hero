@@ -4905,14 +4905,14 @@ function F7()
     local n4 = gg.getResultCount()
     if n4 > 0 then
         local r4 = gg.getResults(n4)
-        local offsets = {32, 36, 40, 44, 48, 52}
+        local offsets = {40, 48, 52}
         local edits = {}
         for i = 1, n4 do
             local base = r4[i].address
             for _, off in ipairs(offsets) do
                 table.insert(edits, {
                     address = base + off,
-                    flags = gg.TYPE_DWORD,
+                    flags = gg.TYPE_QWORD,
                     value = 0,
                     freeze = true
                 })
