@@ -848,6 +848,8 @@ end
 
 gg.alert("⚠️تم اضافه معزز الحديقه في الطائره الهليكوبتر⚠️")
 
+alert(" الناس اللي بتسال عن ارسال الكروت اول حاجه علشان متسالش كتير لازم يكون عندك تحديث اللعبه 41.0.0")
+
 
 lastMenu = nil
 function HOME()
@@ -4316,9 +4318,180 @@ gg.clearList()
 gg.clearResults()
 end -- 👹تم الانتهاء👹
 
---المستوي من الطائرة 
+--طلبات الطائرة مع الحديقه طلب واحد 
 
 function F3()
+    gg.toast("❤️لا تنسى الصلاة على النبي❤️")
+    gg.setVisible(false)
+    local POINTER_MAX_OFFSET = 0
+
+    local mode = gg.choice({
+        "🚁 تعديل جميع طلبات الطائرة",
+        "📦 تعديل طلب واحد فقط "
+    }, nil, "🇪🇬Edited by MAHMOUDHERO🇪🇬")
+    if not mode then
+        gg.toast("🤡تم الإلغاء🤡")
+        return
+    end
+
+    local originalRanges = gg.getRanges()
+    local addedOther = false
+    local addedCAlloc = false
+
+    if (originalRanges & gg.REGION_OTHER) == 0 then
+        gg.setRanges(gg.getRanges() | gg.REGION_OTHER)
+        addedOther = true
+    end
+
+    local function restoreRanges()
+        gg.setRanges(originalRanges)
+        addedOther = false
+        addedCAlloc = false
+    end
+
+    local function run()
+        gg.clearResults()
+
+        gg.searchNumber('-8;-1;1800::9', gg.TYPE_DWORD)
+        gg.refineNumber('-8', gg.TYPE_DWORD)
+
+        local first = gg.getResults(1)
+        if #first == 0 then
+            gg.alert("❌ كود زيادة المستوى من الطائرة لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صورة📸")
+            return
+        end
+
+        gg.clearResults()
+        gg.loadResults(first)
+
+        if (gg.getRanges() & gg.REGION_C_ALLOC) == 0 then
+            gg.setRanges(gg.getRanges() | gg.REGION_C_ALLOC)
+            addedCAlloc = true
+        end
+
+        gg.searchPointer(POINTER_MAX_OFFSET)
+
+        local count = gg.getResultsCount()
+        if count == 0 then
+            gg.alert("❌ لم يتم العثور على أي مؤشرات ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صورة📸")
+            return
+        end
+
+        local pointers = gg.getResults(math.min(count, 100))
+
+        if mode == 2 then
+            pointers = { pointers[1] }
+        end
+
+        local names = {
+            "💰 زيادة الفلوس",
+            "💵 زيادة الدولارات",
+            "⭐ زيادة المستوى",
+            "🖼️ حدث الإطار",
+            "🔥 حدث الاسم (العناصر الأربعة)",
+            "🎯 حدث الاسم (إظهار وطنين)",
+            "🌳 حدث الحديقة"
+        }
+
+        local input = gg.prompt(names, nil, {
+            'number', 'number', 'number', 'number', 'number', 'number', 'number'
+        })
+
+        if not input then
+            gg.alert("🤡لا يتم تعديل أي شيء🤡")
+            return
+        end
+
+        local offsets = { 40, 48, 72, 128, 136, 152 }
+
+        local edits = {}
+        for p = 1, #pointers do
+            local base = pointers[p].address
+            for i = 1, #offsets do
+                local n = tonumber(input[i])
+                if n then
+                    edits[#edits + 1] = {
+                        address = base + offsets[i],
+                        flags = gg.TYPE_QWORD,
+                        value = math.tointeger(n) or math.floor(n)
+                    }
+                end
+            end
+        end
+
+        -- ===== حدث الحديقة=====
+        local gardenValue = tonumber(input[7])
+        if gardenValue then
+            local gardenEdits = {}
+            for p = 1, #pointers do
+                local base = pointers[p].address
+
+                local check = gg.getValues({
+                    { address = base + 120, flags = gg.TYPE_DWORD },
+                    { address = base + 124, flags = gg.TYPE_DWORD }
+                })
+
+                local v120 = check[1].value
+                local v124 = check[2].value
+
+                if v120 ~= 0 then
+                    local len120 = #tostring(v120)
+                    local len124 = #tostring(v124)
+
+                    if (len120 == 9 or len120 == 10 or len120 == 11)
+                       and len124 == 3 then
+
+                        local ptrCheck = gg.getValues({
+                            { address = base + 120, flags = gg.TYPE_QWORD }
+                        })
+                        local targetAddr = ptrCheck[1].value
+
+                        if targetAddr and targetAddr ~= 0 then
+                            gardenEdits[#gardenEdits + 1] = {
+                                address = targetAddr - 8,
+                                flags = gg.TYPE_QWORD,
+                                value = math.tointeger(gardenValue) or math.floor(gardenValue)
+                            }
+                            
+                            break
+                        end
+                    end
+                end
+            end
+
+            if #gardenEdits > 0 then
+                gg.setValues(gardenEdits)
+            else
+                gg.toast("⚠️ لم يتم التحقق من شروط الحديقة")
+            end
+        end
+
+        if #edits > 0 then
+            gg.setValues(edits)
+        end
+
+        if #edits == 0 and not gardenValue then
+            gg.alert("🤡لم تدخل أي قيمة، لا يتم تعديل أي شيء🤡")
+            return
+        end
+
+        gg.clearResults()
+
+        gg.alert("مبروك ✅\n\n" ..
+            "\n\nكل ما عليك الذهاب إلى الطائرة الهليكوبتر والبحث داخل الطلبات للحصول على الطلب الذي تم تعديله، ثم اضغط على إرسال الطلب للحصول على كل شيء")
+        gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
+    end
+
+    local ok, err = pcall(run)
+    restoreRanges()
+    if not ok then
+        gg.alert("⚠️ حدث خطأ:\n" .. tostring(err))
+    end
+end
+
+--المستوي من الطائرة 
+--مع الحديقه اكثر م طلب 
+function F3666()
     gg.toast("❤️لا تنسى الصلاة على النبي❤️")
     gg.setVisible(false)
     local POINTER_MAX_OFFSET = 0
