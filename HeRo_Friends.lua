@@ -846,7 +846,7 @@ gg.alert('🙋رايح فين خد معاك خمسه جنيه وأرسل الص�
 os.exit()
 end
 
-gg.alert("⚠️تم اصلاح ارسال الكروت ⚠️")
+gg.alert("⚠️تم اضافه معزز الحديقه في الطائره الهليكوبتر⚠️")
 
 
 lastMenu = nil
@@ -884,7 +884,7 @@ lastMenu = Home
 MH = gg.multiChoice({
 	"╔══════⟬⚜️⟭══════╗\n𝄟       فتح التذكره الذهبيه       𝄟\n╚═══════════════╝",--1
 	"╔══════⟬⚜️⟭══════╗\n𝄟   زياده المستوي من الزراعة   𝄟\n╚═══════════════╝",--2
-	"╔══════⟬⚜️⟭══════╗\n𝄟   زياده المستوي من الطائرة   𝄟\n╚═══════════════╝",--3
+	"╔══════⟬⚜️⟭══════╗\n𝄟   زياده كل شي من الهليكوبتر  𝄟\n╚═══════════════╝",--3
 	"╔══════⟬⚜️⟭══════╗\n𝄟تصفير وقت الحيوانات مؤقت 𝄟\n╚═══════════════╝",--4
 	"╔══════⟬⚜️⟭══════╗\n𝄟  تصفير وقت الزراعة مؤقت   𝄟\n╚═══════════════╝",--5
 	"╔══════⟬⚜️⟭══════╗\n𝄟تصفير طلب الهليكوبتر مؤقت 𝄟\n╚═══════════════╝",--6
@@ -4316,6 +4316,8 @@ gg.clearList()
 gg.clearResults()
 end -- 👹تم الانتهاء👹
 
+--المستوي من الطائرة 
+
 function F3()
     gg.toast("❤️لا تنسى الصلاة على النبي❤️")
     gg.setVisible(false)
@@ -4330,19 +4332,16 @@ function F3()
         return
     end
 
-    
     local originalRanges = gg.getRanges()
     local addedOther = false
     local addedCAlloc = false
 
-    
     if (originalRanges & gg.REGION_OTHER) == 0 then
         gg.setRanges(gg.getRanges() | gg.REGION_OTHER)
         addedOther = true
     end
 
     local function restoreRanges()
-        
         gg.setRanges(originalRanges)
         addedOther = false
         addedCAlloc = false
@@ -4350,7 +4349,6 @@ function F3()
 
     local function run()
         gg.clearResults()
-
 
         gg.searchNumber('-8;-1;1800::9', gg.TYPE_DWORD)
         gg.refineNumber('-8', gg.TYPE_DWORD)
@@ -4364,13 +4362,11 @@ function F3()
         gg.clearResults()
         gg.loadResults(first)
 
- 
         if (gg.getRanges() & gg.REGION_C_ALLOC) == 0 then
             gg.setRanges(gg.getRanges() | gg.REGION_C_ALLOC)
             addedCAlloc = true
         end
 
-        
         gg.searchPointer(POINTER_MAX_OFFSET)
 
         local count = gg.getResultsCount()
@@ -4391,7 +4387,8 @@ function F3()
             "⭐ زيادة المستوى",
             "🖼️ حدث الإطار",
             "🔥 حدث الاسم (العناصر الأربعة)",
-            "🎯 حدث الاسم (إظهار وطنين)"
+            "🎯 حدث الاسم (إظهار وطنين)",
+            "🌳 حدث الحديقة"
         }
 
         local input = gg.prompt(names, nil, {
@@ -4420,12 +4417,65 @@ function F3()
             end
         end
 
-        if #edits == 0 then
+        -- ===== حدث الحديقة =====
+        local gardenValue = tonumber(input[7])
+        if gardenValue then
+            local gardenEdits = {}
+            for p = 1, #pointers do
+                local base = pointers[p].address
+
+
+                local check = gg.getValues({
+                    { address = base + 120, flags = gg.TYPE_DWORD },
+                    { address = base + 124, flags = gg.TYPE_DWORD }
+                })
+
+                local v120 = check[1].value
+                local v124 = check[2].value
+
+                
+                if v120 ~= 0 then
+                    local len120 = #tostring(v120)
+                    local len124 = #tostring(v124)
+
+
+                    if (len120 == 9 or len120 == 10 or len120 == 11)
+                       and len124 == 3 then
+
+
+    
+                        local ptrCheck = gg.getValues({
+                            { address = base + 120, flags = gg.TYPE_QWORD }
+                        })
+                        local targetAddr = ptrCheck[1].value
+
+                        if targetAddr and targetAddr ~= 0 then
+                          
+                            gardenEdits[#gardenEdits + 1] = {
+                                address = targetAddr - 8,
+                                flags = gg.TYPE_QWORD,
+                                value = math.tointeger(gardenValue) or math.floor(gardenValue)
+                            }
+                        end
+                    end
+                end
+            end
+
+            if #gardenEdits > 0 then
+                gg.setValues(gardenEdits)
+            else
+                gg.toast("⚠️ لم يتم التحقق من شروط الحديقة")
+            end
+        end
+
+        if #edits > 0 then
+            gg.setValues(edits)
+        end
+
+        if #edits == 0 and not gardenValue then
             gg.alert("🤡لم تدخل أي قيمة، لا يتم تعديل أي شيء🤡")
             return
         end
-
-        gg.setValues(edits)
 
         gg.clearResults()
 
@@ -4434,7 +4484,6 @@ function F3()
         gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
     end
 
-    
     local ok, err = pcall(run)
     restoreRanges()
     if not ok then
