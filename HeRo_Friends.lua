@@ -4318,7 +4318,7 @@ end -- 👹تم الانتهاء👹
 
 --طلبات الطائرة مع الحديقه طلب واحد 
 
-function F3()
+function F323()
     gg.toast("❤️لا تنسى الصلاة على النبي❤️")
     gg.setVisible(false)
     local POINTER_MAX_OFFSET = 0
@@ -4489,7 +4489,7 @@ end
 
 --المستوي من الطائرة 
 --مع الحديقه اكثر م طلب 
-function F3666()
+function F3()
     gg.toast("❤️لا تنسى الصلاة على النبي❤️")
     gg.setVisible(false)
     local POINTER_MAX_OFFSET = 0
