@@ -5041,7 +5041,7 @@ function F7()
     end
 
     local r2 = gg.getResults(n2)
-    local offsets = {40, 44, 48, 52, 56, 58}
+    local offsets = {40, 44, 48, 52, 56, 60}
     local edits = {}
 
     for i = 1, n2 do
