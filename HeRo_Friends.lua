@@ -846,7 +846,7 @@ gg.alert('🙋رايح فين خد معاك خمسه جنيه وأرسل الص�
 os.exit()
 end
 
-gg.alert("⚠️تم اضافه معزز الحديقه في الطائره الهليكوبتر⚠️")
+gg.alert("تم اضافه قسم الملف التعريفي أسفل قسم متنوع يوجد جميع الاسماء الشارات الإطار بدون حظر الكل يجرب ويعرفني القسم تحت التجربه متاح للجميع السرقة الاسكربت مفتوح 😂")
 
 
 lastMenu = nil
@@ -898,8 +898,10 @@ MH = gg.multiChoice({
     "╔══════⟬⚜️⟭══════╗\n𝄟    زيادة عدد صناديق السوق   𝄟\n╚═══════════════╝",--14 
     "╔══════⟬⚜️⟭══════╗\n𝄟🗃️قسم حديقه الحيوانات🗃️ 𝄟\n╚═══════════════╝",--15
     "╔══════⟬⚜️⟭══════╗\n𝄟🗃️ قسم كل اكواد المدينه🗃️ 𝄟\n╚═══════════════╝",--16
-    "╔══════⟬⚜️⟭══════╗\n𝄟🕵️‍♂️     قسم عام متنوعه   🕵️‍♂️ 𝄟\n╚═══════════════╝",--17    
-    "╔══════⟬⚜️⟭══════╗\n𝄟⏏️خــــــــــــــــــــــــــروج⏏️𝄟\n╚═══════════════╝",--18
+    "╔══════⟬⚜️⟭══════╗\n𝄟🕵️‍♂️     قسم عام متنوعه   🕵️‍♂️ 𝄟\n╚═══════════════╝",--17 
+    "╔══════⟬⚜️⟭══════╗\n𝄟🕵️‍♂️ قسم الملف التعريفي  🕵️‍♂️ 𝄟\n╚═══════════════╝",--18
+   
+    "╔══════⟬⚜️⟭══════╗\n𝄟⏏️خــــــــــــــــــــــــــروج⏏️𝄟\n╚═══════════════╝",--19
 }, MAHMOUD, "╔══════════✦❘༻༺❘✦══════════╗\n𝄟⃝🕊 ❪ 🇲 🇦 🇭 🇲 🇴 🇺 🇩 🇭 🇪 🇷 🇴 ❫   𝄟\n╚══════════✦❘༻༺❘✦══════════╝")
 if not MH then return end
 if MH[1]== true then F1() end -- 👹MAHMOUDHERO👹
@@ -919,10 +921,361 @@ if MH[14]== true then F14() end -- 👹MAHMOUDHERO👹
 if MH[15]== true then F15() end -- 👹MAHMOUDHERO👹
 if MH[16]== true then Mahmoud() end -- 👹MAHMOUDHERO👹
 if MH[17]== true then HeRoBan() end -- 👹MAHMOUDHERO👹
-if MH[18]== true then EXIT() end -- 👹MAHMOUDHERO👹
+if MH[18]== true then HERoNew() end -- 👹MAHMOUDHERO👹
+if MH[19]== true then EXIT() end -- 👹MAHMOUDHERO👹
 end -- 👹MAHMOUDHERO👹
 HERO = -1
  
+
+
+
+-- ==========================================
+-- قسم الملف التعريفي (HERoNew)
+-- ==========================================
+function HERoNew()
+    lastMenu = HERoNew
+    MH = gg.multiChoice({
+        "╔══════⟬⚜️⟭══════╗\n𝄟       فتح جميع الأسماء       𝄟 \n╚═══════════════╝", -- 1
+        "╔══════⟬⚜️⟭══════╗\n𝄟       فتح جميع الإطارات      𝄟 \n╚═══════════════╝", -- 2
+        "╔══════⟬⚜️⟭══════╗\n𝄟       فتح جميع الشارات      𝄟 \n╚═══════════════╝", -- 3
+        "╔══════⟬⚜️⟭══════╗\n𝄟        فتح الكل (الجميع)       𝄟 \n╚═══════════════╝", -- 4
+        "╔══════⟬⚜️⟭══════╗\n𝄟          رجـــــــــــــــــــوع          𝄟 \n╚═══════════════╝", -- 5
+    }, MAHMOUD, "╔══════════✦❘༻༺❘✦══════════╗\n𝄟⃝🕊  ❪ 🇲 🇦 🇭 🇲 🇴 🇺 🇩 🇭 🇪 🇷 🇴 ❫   𝄟\n╚══════════✦❘༻༺❘✦══════════╝")
+    if MH == HERoNew then else
+        if MH[1] == true then unlockNames(true) end
+        if MH[2] == true then unlockFrames(true) end
+        if MH[3] == true then unlockBadges(true) end
+        if MH[4] == true then unlockAll() end
+        if MH[5] == true then Home() end
+    end
+    HERO = -1
+end
+
+
+
+
+-- ==========================================
+-- فتح جميع الأسماء (Names)
+-- ==========================================
+function unlockNames()
+    gg.toast("❤️لا تنسى الصلاة على النبي❤️")
+    gg.clearResults()
+    gg.setVisible(false)
+
+    local SEARCH_PATTERN = "1819170076;1701536623;2037666660;7562604:13"
+    local REFINE_VALUE = 1819170076
+
+    gg.searchNumber(SEARCH_PATTERN, gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    gg.refineNumber(tostring(REFINE_VALUE), gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local results = gg.getResults(gg.getResultsCount())
+    if #results == 0 then
+        gg.alert("❌ كود فتح الأسماء لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local baseRefine = results[1].address
+    local DST_OFFSETS = { 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34 }
+    local SRC_OFFSETS = { 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30 }
+
+    gg.clearResults()
+    gg.clearList()
+
+    local QWORD_VALUE = 7596256584804597814
+    gg.searchNumber(tostring(QWORD_VALUE), gg.TYPE_QWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local qResults = gg.getResults(gg.getResultsCount())
+    if #qResults == 0 then
+        gg.alert("❌ العنوان الديناميكي للأسماء لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local qBase = qResults[1].address
+
+    local qValues = {}
+    for i = 1, #SRC_OFFSETS do
+        local addr = qBase + SRC_OFFSETS[i]
+        local v = gg.getValues({ { address = addr, flags = gg.TYPE_QWORD } })[1]
+        table.insert(qValues, v.value)
+    end
+
+    local toSet = {}
+    for i = 1, #DST_OFFSETS do
+        table.insert(toSet, {
+            address = baseRefine + DST_OFFSETS[i],
+            value = qValues[i],
+            flags = gg.TYPE_QWORD
+        })
+    end
+    gg.setValues(toSet)
+    gg.sleep(500)
+
+    local pointerAddr = baseRefine + 0x30
+    local pointerVal = gg.getValues({ { address = pointerAddr, flags = gg.TYPE_QWORD } })[1].value
+    if pointerVal == 0 or pointerVal == nil then
+        gg.alert("❌ المؤشر غير صالح للأسماء ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local NAME_CODES = {
+        1684828007, 1936025132, 1635150196, 1634020460,
+        1919251571, 1869570860, 1735289195, 1651860012,
+        744844386, 1852794222, 1768841516, 1702125933,
+        1684952420, 1635218021, 1450337652, 1701605225,
+        1920216180, 745433441, 1886221680, 745433451,
+        1935764856, 745763935, 2003791475, 0, 360710
+    }
+
+    local codeSet = {}
+    for i = 1, #NAME_CODES do
+        table.insert(codeSet, {
+            address = pointerVal + (i - 1) * 4,
+            value = NAME_CODES[i],
+            flags = gg.TYPE_DWORD
+        })
+    end
+    gg.setValues(codeSet)
+
+    gg.alert("🤡مبروك فتح جميع الأسماء🤡")
+    gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
+    gg.clearList()
+    gg.clearResults()
+end --👹تم الانتهاء👹
+
+-- ==========================================
+-- فتح جميع الإطارات (Frames)
+-- ==========================================
+function unlockFrames()
+    gg.toast("❤️لا تنسى الصلاة على النبي❤️")
+    gg.clearResults()
+    gg.setVisible(false)
+
+    local SEARCH_PATTERN = "1819170076;1701536623;1634879076;6:25"
+    local REFINE_VALUE = 1819170076
+
+    gg.searchNumber(SEARCH_PATTERN, gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    gg.refineNumber(tostring(REFINE_VALUE), gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local results = gg.getResults(gg.getResultsCount())
+    if #results == 0 then
+        gg.alert("❌ كود فتح الإطارات لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local baseRefine = results[1].address
+    local DST_OFFSETS = { 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34 }
+    local SRC_OFFSETS = { 0xD4, 0xD8, 0xDC, 0xE0, 0xE4, 0xE8 }
+
+    gg.clearResults()
+    gg.clearList()
+
+    local QWORD_VALUE = 7596256584804597814
+    gg.searchNumber(tostring(QWORD_VALUE), gg.TYPE_QWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local qResults = gg.getResults(gg.getResultsCount())
+    if #qResults == 0 then
+        gg.alert("❌ العنوان الديناميكي للإطارات لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local qBase = qResults[1].address
+
+    local qValues = {}
+    for i = 1, #SRC_OFFSETS do
+        local addr = qBase + SRC_OFFSETS[i]
+        local v = gg.getValues({ { address = addr, flags = gg.TYPE_QWORD } })[1]
+        table.insert(qValues, v.value)
+    end
+
+    local toSet = {}
+    for i = 1, #DST_OFFSETS do
+        table.insert(toSet, {
+            address = baseRefine + DST_OFFSETS[i],
+            value = qValues[i],
+            flags = gg.TYPE_QWORD
+        })
+    end
+    gg.setValues(toSet)
+    gg.sleep(500)
+
+    local pointerAddr = baseRefine + 0x30
+    local pointerVal = gg.getValues({ { address = pointerAddr, flags = gg.TYPE_QWORD } })[1].value
+    if pointerVal == 0 or pointerVal == nil then
+        gg.alert("❌ المؤشر غير صالح للإطارات ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local FRAME_CODES = {
+        1499743574, 1934256204, 961098561, 1949333831,
+        2001299270, 1028473667, 1682265644, 1248349273,
+        1429422451, 813254457, 1231505012, 1296253815,
+        1163275325, 1749834084, 859927370, 2034710873,
+        1732670512, 1128494921, 1445739853, 1280926789,
+        1098074728, 1194943283, 1182019705, 1131891047,
+        742214979, 1499743574, 1934256204, 960574273,
+        1949333831, 2001299270, 1028473667, 1682265644,
+        1248349273, 1160986995, 813254457, 1231505012,
+        1296253815, 1163275325, 1749834084, 859927370,
+        2034710861, 1732670512, 1128494921, 1445739853,
+        1313555014, 1430664568, 1194944361, 1182019705,
+        1131891047, 742214979, 1668768358, 1366583142,
+        1831890006, 1649563205, 1682265644, 1248349273,
+        1999847795, 813254457, 1231505012, 1296253815,
+        1163275325, 1749834084, 859927370, 2034710832,
+        1732670512, 1128494921, 1445739853, 1280926789,
+        1098074728, 1194938734, 1182019705, 1131891047,
+        742214979, 1499743574, 1934256204, 961900097,
+        1949333831, 2001299270, 1028473667, 1682265644,
+        1248349273, 1500397939, 813254457, 1231505012,
+        1296253815, 1163275325, 1749834084, 1849783114,
+        2034710883, 1732670512, 1128494921, 15693
+    }
+
+    local codeSet = {}
+    for i = 1, #FRAME_CODES do
+        table.insert(codeSet, {
+            address = pointerVal + (i - 1) * 4,
+            value = FRAME_CODES[i],
+            flags = gg.TYPE_DWORD
+        })
+    end
+    gg.setValues(codeSet)
+
+    gg.alert("🤡مبروك فتح جميع الإطارات🤡")
+    gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
+    gg.clearList()
+    gg.clearResults()
+end --👹تم الانتهاء👹
+
+-- ==========================================
+-- فتح جميع الشارات (Badges)
+-- ==========================================
+function unlockBadges()
+    gg.toast("❤️لا تنسى الصلاة على النبي❤️")
+    gg.clearResults()
+    gg.setVisible(false)
+
+    local SEARCH_PATTERN = "1819170076;1701536623;1684095588;7562599;6:25"
+    local REFINE_VALUE = 1819170076
+
+    gg.searchNumber(SEARCH_PATTERN, gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    gg.refineNumber(tostring(REFINE_VALUE), gg.TYPE_DWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local results = gg.getResults(gg.getResultsCount())
+    if #results == 0 then
+        gg.alert("❌ كود فتح الشارات لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local baseRefine = results[1].address
+    local DST_OFFSETS = { 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34 }
+    local SRC_OFFSETS = { 0x18C, 0x190, 0x194, 0x198, 0x19C, 0x1A0 }
+
+    gg.clearResults()
+    gg.clearList()
+
+    local QWORD_VALUE = 7596256584804597814
+    gg.searchNumber(tostring(QWORD_VALUE), gg.TYPE_QWORD, false, gg.SIGN_EQUAL, 0, -1)
+    local qResults = gg.getResults(gg.getResultsCount())
+    if #qResults == 0 then
+        gg.alert("❌ العنوان الديناميكي للشارات لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local qBase = qResults[1].address
+
+    local qValues = {}
+    for i = 1, #SRC_OFFSETS do
+        local addr = qBase + SRC_OFFSETS[i]
+        local v = gg.getValues({ { address = addr, flags = gg.TYPE_QWORD } })[1]
+        table.insert(qValues, v.value)
+    end
+
+    local toSet = {}
+    for i = 1, #DST_OFFSETS do
+        table.insert(toSet, {
+            address = baseRefine + DST_OFFSETS[i],
+            value = qValues[i],
+            flags = gg.TYPE_QWORD
+        })
+    end
+    gg.setValues(toSet)
+    gg.sleep(500)
+
+    local pointerAddr = baseRefine + 0x30
+    local pointerVal = gg.getValues({ { address = pointerAddr, flags = gg.TYPE_QWORD } })[1].value
+    if pointerVal == 0 or pointerVal == nil then
+        gg.alert("❌ المؤشر غير صالح للشارات ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸 ")
+        return
+    end
+
+    local BADGE_CODES = {
+        1732859477, 1362641493, 876964710, 875839822,
+        1479572034, 1982887766, 1464156739, 1027428696,
+        1230394668, 943871335, 1500210769, 876695092,
+        813318708, 813127256, 1161970550, 1028741207,
+        1398090813, 1397249110, 1817268847, 1145260621,
+        1381450859, 2034511689, 2017808235, 2035176530,
+        1428962675, 1432832342, 1716598850, 1312047467,
+        1110717505, 1448620154, 1131819127, 1482114370,
+        742210897, 1732859477, 1362641493, 878930790,
+        875839822, 1479572034, 1982887766, 1464156739,
+        1027428696, 1448301868, 1867728980, 1231835474,
+        1799635786, 1230133060, 1803109423, 1383613775,
+        1937329748, 1398090813, 1397249110, 1817268847,
+        1145260625, 1381450859, 2034511689, 2017808235,
+        2035176530, 1428962675, 1432832342, 1716598850,
+        1312050539, 1110717505, 1448620154, 1131819127,
+        1482114370, 742210897, 1414943573, 1383027528,
+        1247374417, 1147880515, 793334359, 1332443460,
+        1414690885, 1030977870, 1934775852, 1666337650,
+        879516212, 1430341205, 947345008, 810042164,
+        1299863121, 1230128494, 1030182734, 1128737853,
+        1363570996, 861424201, 1431386479, 1413706066,
+        1380404587, 1397567317, 1095063621, 1817531705,
+        1428962629, 1213486675, 1364356947, 1128945004,
+        1464101700, 1143949650, 1162832761, 1314148984,
+        742224761, 1732859477, 1362641493, 877751142,
+        875839822, 1479572034, 1982887766, 1464156739,
+        1027428696, 1448301868, 1867728980, 1164726610,
+        1799635786, 1230133060, 1803109423, 1383613775,
+        1937329748, 1448422461, 1112893257, 1801867576,
+        1095644245, 2051159092, 2002147376, 1111717424,
+        1364744005, 1428962621, 1213486675, 1364356947,
+        1128939884, 1464101700, 1143949650, 1162832761,
+        1314148984, 742224761, 1732859477, 1362641493,
+        879717222, 875839822, 1479572034, 1982887766,
+        1464156739, 1027428696, 1448301868, 1867728980,
+        946622802, 1799635786, 1230133060, 1803109423,
+        1383613775, 1937329748, 1448422461, 1112893257,
+        1801867576, 1095644275, 2051159092, 2002147376,
+        1111717424, 1364744005, 15677, 0, 0
+    }
+
+    local codeSet = {}
+    for i = 1, #BADGE_CODES do
+        table.insert(codeSet, {
+            address = pointerVal + (i - 1) * 4,
+            value = BADGE_CODES[i],
+            flags = gg.TYPE_DWORD
+        })
+    end
+    gg.setValues(codeSet)
+
+    gg.alert("🤡مبروك فتح جميع الشارات🤡")
+    gg.toast("🏴‍☠️🔥𝙈𝘼𝙃𝙈𝙊𝙐𝘿𝙃𝙀𝙍𝙊🔥🏴‍☠️")
+    gg.clearList()
+    gg.clearResults()
+end --👹تم الانتهاء👹
+
+-- ==========================================
+-- فتح الكل (الجميع)
+-- ==========================================
+function F_All()
+    gg.toast("❤️لا تنسى الصلاة على النبي❤️")
+    unlockNames()
+    gg.sleep(300)
+    unlockFrames()
+    gg.sleep(300)
+    unlockBadges()
+    gg.alert("✅ تم فتح جميع العناصر (الأسماء + الإطارات + الشارات) بنجاح!\n\n🔄 الرجاء إغلاق اللعبة وفتحها من جديد لتطبيق التغييرات.")
+end --👹تم الانتهاء👹
+
 
 
 
