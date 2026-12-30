@@ -5354,10 +5354,52 @@ end
 end
 
 
+--كروت بدون ذهبي
+function F7()
+    gg.toast("❤️لا تنسي الصلاة علي النبي❤️")
+    gg.clearResults()
+    gg.setVisible(false)
+
+    -- ═══════════════════════════════════════════
+    -- البحث عن نمط إرسال الكروت فقط
+    -- ═══════════════════════════════════════════
+    gg.searchNumber("86400;50;1;1;1::17", gg.TYPE_DWORD)
+    gg.refineNumber("86400", gg.TYPE_DWORD)
+
+    local n2 = gg.getResultCount()
+
+    if n2 == 0 then
+        gg.toast("❌ كود ارسال الكروت لا يعمل ❌\n\n📸 تحدث مع مطور الاسكربت وأرسل صوره📸")
+        gg.clearResults()
+        return
+    end
+
+    local r2 = gg.getResults(n2)
+    local offsets = {40, 44, 48, 52, 56, 60}
+    local edits = {}
+
+    for i = 1, n2 do
+        local base = r2[i].address
+        for _, off in ipairs(offsets) do
+            table.insert(edits, {
+                address = base + off,
+                flags = gg.TYPE_DWORD,
+                value = 0,
+                freeze = true
+            })
+        end
+    end
+
+    gg.setValues(edits)
+    gg.addListItems(edits)
+
+    gg.alert("اذهب الان وأرسل جميع الكروت لكن من فضلك لا ترسل كروت كثيره حتي لا يتم حظرك")
+    gg.clearResults()
+end
 
 
 --ارسال الكروت الجديد
-function F7()
+function F557()
     gg.toast("❤️لا تنسي الصلاة علي النبي❤️")
     gg.clearResults()
     gg.setVisible(false)
